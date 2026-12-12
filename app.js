@@ -7,6 +7,9 @@ const cardTemplate = document.querySelector("#place-card");
 const mapPanel = document.querySelector("#map-panel");
 const mapElement = document.querySelector("#travel-map");
 const mapStatus = document.querySelector("#map-status");
+const petOptions = document.querySelector("#pet-options");
+const petFilter = document.querySelector("#pet-filter");
+const petNote = document.querySelector("#pet-note");
 let map;
 let markers = [];
 
@@ -132,32 +135,50 @@ function createCard(place, index, marker) {
   return card;
 }
 
-function showRegion(region, places) {
+function showRegion(region, places, petOnly) {
   for (const button of regionButtons.children) {
     button.setAttribute("aria-pressed", String(button.textContent === region));
   }
 
-  const matches = places.filter((place) => place.region === region);
-  placesTitle.textContent = `${region} 여행지`;
-  statusText.textContent = `${region} · ${matches.length}곳`;
+  const matches = places?.filter((place) => place.region === region) ?? [];
+  placesTitle.textContent = `${region} ${petOnly ? "반려동물 동반 여행지" : "여행지"}`;
+  statusText.textContent = places ? `${region} · ${matches.length}곳` : "불러오기 실패";
+  petNote.hidden = !petOnly;
   const regionMarkers = showMap(matches);
   placesList.replaceChildren(...matches.map((place, index) => createCard(place, index, regionMarkers[index])));
   emptyMessage.hidden = matches.length > 0;
-  emptyMessage.textContent = `${region}에 등록된 여행지가 아직 없어요.`;
+  emptyMessage.textContent = places
+    ? `${region}에 등록된 ${petOnly ? "반려동물 동반 " : ""}여행지가 아직 없어요.`
+    : "반려동물 동반 여행지 데이터를 불러오지 못했어요.";
 }
 
 async function start() {
   try {
     const { regions, places } = await loadPlaces();
+    const petPlaces = Array.isArray(globalThis.weekendPetPlaces) ? globalThis.weekendPetPlaces : null;
+    let activeRegion = regions[0];
+    let petOnly = false;
+    function render() {
+      petFilter.setAttribute("aria-pressed", String(petOnly));
+      showRegion(activeRegion, petOnly ? petPlaces : places, petOnly);
+    }
     for (const region of regions) {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = region;
-      button.addEventListener("click", () => showRegion(region, places));
+      button.addEventListener("click", () => {
+        activeRegion = region;
+        render();
+      });
       regionButtons.append(button);
     }
     if (regions.length) {
-      showRegion(regions[0], places);
+      petOptions.hidden = false;
+      petFilter.addEventListener("click", () => {
+        petOnly = !petOnly;
+        render();
+      });
+      render();
     } else {
       emptyMessage.hidden = false;
       emptyMessage.textContent = "등록된 지역이 아직 없어요.";

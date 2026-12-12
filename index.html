@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl.css">
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl.js" defer></script>
+  <script src="data/pet-places.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -22,12 +23,16 @@
     <section class="region-picker" aria-labelledby="region-title">
       <h2 id="region-title">지역 선택</h2>
       <div id="regions" class="region-buttons" role="group" aria-labelledby="region-title"></div>
+      <div class="region-buttons" id="pet-options" hidden>
+        <button id="pet-filter" type="button" aria-pressed="false">반려동물 동반</button>
+      </div>
     </section>
     <section class="results" aria-labelledby="places-title">
       <div class="results-heading">
         <h2 id="places-title">여행지</h2>
         <p id="status" role="status"></p>
       </div>
+      <p id="pet-note" class="pet-note" hidden>한국관광공사 제공 정보입니다. 동반 조건은 방문 전에 확인해 주세요.</p>
       <div id="map-panel" class="map-panel" hidden>
         <div id="travel-map" class="map" role="region" aria-label="여행지 지도"></div>
         <p id="map-status" class="map-status" role="status" hidden></p>

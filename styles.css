@@ -70,6 +70,7 @@ main { padding-block: 1.75rem 3rem; }
 .results { margin-top: 1.75rem; }
 .results-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .65rem; margin-bottom: .85rem; }
 #status { margin: 0; color: var(--muted); font-size: .875rem; }
+.pet-note { margin: 0 0 .85rem; color: var(--muted); font-size: .875rem; line-height: 1.5; }
 .map-panel {
   position: relative;
   margin-bottom: .9rem;
